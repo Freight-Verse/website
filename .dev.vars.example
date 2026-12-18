@@ -1,0 +1,4 @@
+# Local Worker secrets. Copy to .dev.vars (never committed).
+# In production: npx wrangler secret put TURNSTILE_SECRET_KEY
+# This is Cloudflare's public test secret; it accepts every test token.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
