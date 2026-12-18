@@ -131,12 +131,19 @@ npx wrangler d1 execute freightverse-website --remote --command \
   "SELECT * FROM contact_submissions WHERE notified_at IS NULL"
 ```
 
+The privacy policy promises deletion within 24 months of the last contact. Nothing does this automatically: delete
+old messages from both the database and the hello@ mailbox.
+
+```sh
+# replace <id> with the message's id
+npx wrangler d1 execute freightverse-website --remote --command \
+  "DELETE FROM contact_submissions WHERE id = '<id>'"
+```
+
 The rate limit is 5 messages a minute per IP address. Cloudflare counts it per location, so it is approximate.
 
 ## Before launch
 
-- [ ] Replace the placeholder in `src/pages/privacy.astro`, remove `noindex`, and add `/privacy` to
-      `src/pages/sitemap.xml.ts`. The form stores name, email, company, message, country and browser user agent.
 - [ ] Turn on **private vulnerability reporting** in the Vecto repo (Settings → Security). The footer links to it.
 
 ## Licenses

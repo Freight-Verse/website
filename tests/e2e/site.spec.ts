@@ -236,7 +236,7 @@ test('form: through the real Worker and local D1', async ({ page }) => {
   await expect(page.getByText("Thanks, we've got it.")).toBeVisible();
 });
 
-for (const [path, status, heading] of [['/', 200, 'Building the future of freight technology.'], ['/privacy', 200, 'Privacy Policy coming soon'], ['/no-such-page', 404, 'Page not found.']] as const) {
+for (const [path, status, heading] of [['/', 200, 'Building the future of freight technology.'], ['/privacy', 200, 'Privacy Policy'], ['/no-such-page', 404, 'Page not found.']] as const) {
   test(`page ${path}: content, metadata, axe`, async ({ page }) => {
     const res = await page.goto(path);
     expect(res!.status()).toBe(status);
@@ -247,6 +247,12 @@ for (const [path, status, heading] of [['/', 200, 'Building the future of freigh
     await axe(page);
   });
 }
+
+test('privacy text keeps its side margins', async ({ page }) => {
+  await page.goto('/privacy');
+  const left = await page.getByRole('heading', { level: 1 }).evaluate((h) => h.getBoundingClientRect().left);
+  expect(left).toBeGreaterThanOrEqual(20);
+});
 
 test('touch targets are at least 44px', async ({ page }) => {
   test.skip(!isPhone());

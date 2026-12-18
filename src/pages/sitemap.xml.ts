@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const paths = ['/'];
+const paths = ['/', '/privacy'];
 
 export const GET: APIRoute = ({ site }) =>
   new Response(
