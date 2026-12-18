@@ -28,3 +28,8 @@ const burger = document.querySelector<HTMLButtonElement>('.menubtn')!;
 disclosure(burger, document.getElementById('mobile-menu')!, document.querySelector<HTMLElement>('.head')!, (open) =>
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'),
 );
+
+const head = document.querySelector('.head')!;
+const onScroll = () => head.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();

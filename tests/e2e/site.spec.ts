@@ -59,6 +59,10 @@ test('navigation', async ({ page }) => {
   }
   await expect(page.getByRole('heading', { name: "Let's talk freight technology." })).toBeInViewport();
   await expect(page.locator('.head')).toBeInViewport(); // the header sticks
+  await expect(page.locator('.head')).toHaveClass(/scrolled/);
+  await expect(page.locator('.head')).toHaveCSS('backdrop-filter', /blur\(16px\)/);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(page.locator('.head')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
 test('feature tabs', async ({ page }) => {

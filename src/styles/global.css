@@ -75,7 +75,10 @@ a.b-ter::after{inset:-10px 0}
 a.b-ter.push::after{inset:14px 0 -10px}
 
 /* header */
-.head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+/* Clear over the hero; frosted once the page scrolls under it, so the links stay readable. */
+.head{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s}
+.head.scrolled,.head:has(.menubtn[aria-expanded="true"]){background:rgba(255,255,255,.85);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom-color:var(--line)}
+@media (scripting:none){.head{background:var(--white);border-bottom-color:var(--line)}}
 .nav{height:64px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.02em}
 a.logo{min-height:44px}
@@ -219,7 +222,7 @@ a.ddrow:hover{background:var(--hover)}
 .code:focus-visible{outline-offset:-2px}
 .code::-webkit-scrollbar{height:8px}.code::-webkit-scrollbar-thumb{background:var(--t2);border-radius:8px}
 @supports not selector(::-webkit-scrollbar){.code{scrollbar-width:thin;scrollbar-color:#4B4E55 transparent}}
-.code .pr{color:#FF8A57;user-select:none;-webkit-user-select:none}
+.code .pr{color:#FF8A57;-webkit-user-select:none;user-select:none}
 
 /* who, developers, open source, products */
 #who{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
