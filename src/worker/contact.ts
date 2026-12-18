@@ -1,4 +1,4 @@
-import { isEmail, LIMITS, TYPES } from '../contact-rules.ts';
+import { isEmail, LIMITS } from '../contact-rules.ts';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -8,7 +8,7 @@ export interface Env {
   TURNSTILE_SECRET_KEY: string;
 }
 
-export interface Submission { type: string; name: string; email: string; company: string | null; message: string }
+export interface Submission { name: string; email: string; company: string | null; message: string }
 
 const TO = 'hello@freightverse.io';
 const FROM = { email: 'website@freightverse.io', name: 'FreightVerse Website' };
@@ -41,9 +41,9 @@ export async function handleContact(request: Request, env: Env, ctx: Pick<Execut
   const country = (request.cf?.country as string | undefined) ?? null;
   try {
     await env.DB.prepare(
-      'INSERT INTO contact_submissions (id, created_at, type, name, email, company, message, country, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO contact_submissions (id, created_at, name, email, company, message, country, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
     )
-      .bind(id, new Date().toISOString(), data.type, data.name, data.email, data.company, data.message, country, request.headers.get('User-Agent')?.slice(0, 512) ?? null)
+      .bind(id, new Date().toISOString(), data.name, data.email, data.company, data.message, country, request.headers.get('User-Agent')?.slice(0, 512) ?? null)
       .run();
   } catch (e) {
     console.error('contact: could not save', errorCode(e));
@@ -72,18 +72,16 @@ const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const line = (v: unknown) => text(v).replace(/[\p{Cc}\p{Cf}\u2028\u2029]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
 export function validate(body: Record<string, unknown>): { data?: Submission; errors: string[] } {
-  const type = line(body.type);
   const name = line(body.name);
   const email = text(body.email);
   const company = line(body.company);
   const message = text(body.message).replace(/\r\n?/g, '\n');
   const errors: string[] = [];
-  if (!(TYPES as readonly string[]).includes(type)) errors.push('type');
   if (!name || name.length > LIMITS.name) errors.push('name');
   if (!isEmail(email)) errors.push('email');
   if (company.length > LIMITS.company) errors.push('company');
   if (!message || message.length > LIMITS.message) errors.push('message');
-  return errors.length ? { errors } : { data: { type, name, email, company: company || null, message }, errors };
+  return errors.length ? { errors } : { data: { name, email, company: company || null, message }, errors };
 }
 
 async function verifyTurnstile(token: unknown, ip: string, secret: string): Promise<boolean | 'unavailable'> {
@@ -112,7 +110,6 @@ const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)}
 
 export function buildEmail(id: string, d: Submission, country: string | null) {
   const rows: [string, string][] = [
-    ['Inquiry Type', d.type],
     ['Name', d.name],
     ['Work Email', d.email],
     ['Company', d.company ?? '-'],
@@ -122,7 +119,7 @@ export function buildEmail(id: string, d: Submission, country: string | null) {
     to: TO,
     from: FROM,
     replyTo: d.email,
-    subject: `New ${d.type} from ${d.name}`,
+    subject: `New message from ${d.name}`,
     text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${d.message}\n\nSubmission ${id}`,
     html: `<table cellpadding="4">${rows
       .map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${escape(v)}</td></tr>`)

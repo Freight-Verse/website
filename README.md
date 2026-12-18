@@ -124,7 +124,7 @@ To go back to the previous version: `npx wrangler rollback`.
 ```bash
 # latest messages
 npx wrangler d1 execute freightverse-website --remote --command \
-  "SELECT created_at, type, name, email, message FROM contact_submissions ORDER BY created_at DESC LIMIT 20"
+  "SELECT created_at, name, email, message FROM contact_submissions ORDER BY created_at DESC LIMIT 20"
 
 # saved, but the notification email wasn't sent
 npx wrangler d1 execute freightverse-website --remote --command \

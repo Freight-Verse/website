@@ -25,7 +25,6 @@ const mockTurnstile = (page: Page) =>
   page.route('https://challenges.cloudflare.com/turnstile/**', (r) =>
     r.fulfill({ contentType: 'text/javascript', body: `let o;window.turnstile={render:(e,x)=>{o=x;setTimeout(()=>x.callback('XXXX.DUMMY.TOKEN.XXXX'),50);return 'w'},reset:()=>setTimeout(()=>o.callback('XXXX.DUMMY.TOKEN.XXXX'),50)}` }));
 async function fill(page: Page) {
-  await page.getByLabel('Inquiry Type').selectOption('Product Demo');
   await page.getByLabel('Name').fill('Jordan Lee');
   await page.getByLabel('Work Email').fill('jordan@company.com');
   await page.getByLabel('Message').fill('Demo for a 12-person brokerage');

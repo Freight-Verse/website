@@ -3,7 +3,7 @@ import { afterEach, beforeEach, test } from 'node:test';
 import { buildEmail, validate, type Env } from '../../src/worker/contact.ts';
 import worker from '../../src/worker/index.ts';
 
-const good = { type: 'Product Demo', name: 'Jordan Lee', email: 'jordan@company.com', company: 'Acme', message: 'Hello', subject_line: '', token: 'tok' };
+const good = { name: 'Jordan Lee', email: 'jordan@company.com', company: 'Acme', message: 'Hello', subject_line: '', token: 'tok' };
 const realFetch = globalThis.fetch;
 let human: () => Promise<Response>;
 let siteverify: Record<string, string>[];
@@ -47,13 +47,13 @@ test('saves the message, sends one email and records it', async () => {
   assert.deepEqual(await t.send(good), { status: 200, body: { ok: true } });
   assert.equal(t.sql.length, 2);
   assert.match(t.sql[0].q, /^INSERT INTO contact_submissions/);
-  assert.deepEqual(t.sql[0].args.slice(2), ['Product Demo', 'Jordan Lee', 'jordan@company.com', 'Acme', 'Hello', 'US', 'UA']);
+  assert.deepEqual(t.sql[0].args.slice(2), ['Jordan Lee', 'jordan@company.com', 'Acme', 'Hello', 'US', 'UA']);
   assert.match(t.sql[1].q, /SET notified_at/);
   assert.equal(t.sql[1].args[1], t.sql[0].args[0]);
   assert.equal(t.mail.length, 1);
   assert.equal(t.mail[0].to, 'hello@freightverse.io');
   assert.equal(t.mail[0].replyTo, 'jordan@company.com');
-  assert.equal(t.mail[0].subject, 'New Product Demo from Jordan Lee');
+  assert.equal(t.mail[0].subject, 'New message from Jordan Lee');
   assert.deepEqual(siteverify, [{ secret: 'secret', response: 'tok', remoteip: '203.0.113.9' }]);
 });
 
@@ -71,9 +71,9 @@ test('honeypot: looks successful, saves and sends nothing', async () => {
 
 test('invalid input is rejected with the field names', async () => {
   const t = setup();
-  const res = await t.send({ ...good, type: 'Other', name: ' ', email: 'jordan@', company: 'x'.repeat(151), message: 'x'.repeat(5001) });
+  const res = await t.send({ ...good, name: ' ', email: 'jordan@', company: 'x'.repeat(151), message: 'x'.repeat(5001) });
   assert.equal(res.status, 422);
-  assert.deepEqual(res.body.fields, ['type', 'name', 'email', 'company', 'message']);
+  assert.deepEqual(res.body.fields, ['name', 'email', 'company', 'message']);
   assert.equal(siteverify.length + t.sql.length, 0);
 });
 
@@ -111,7 +111,7 @@ test('bad requests', async () => {
 test('header injection and HTML are neutralised', () => {
   const { data } = validate({ ...good, name: 'A\r\nBcc: x@y.com', message: '<img src=x onerror=1>\n"hi"' });
   const mail = buildEmail('id', data!, null);
-  assert.equal(mail.subject, 'New Product Demo from A Bcc: x@y.com');
+  assert.equal(mail.subject, 'New message from A Bcc: x@y.com');
   assert.ok(!mail.html.includes('<img'));
   assert.equal(validate({ ...good, email: 'a@b.com\r\nBcc: x@y.com' }).errors[0], 'email');
   assert.equal(validate({ ...good, email: 'a@b.com, c@d.com' }).errors[0], 'email');

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { emails } from '../site';
-import { LIMITS, TYPES } from '../contact-rules';
+import { LIMITS } from '../contact-rules';
 // Cloudflare's public always-pass test key keeps local builds working; `npm run deploy` refuses to run without a real key.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 ---
@@ -16,8 +16,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
     <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-sitekey={siteKey}>
       <p class="micro"><span class="req" aria-hidden="true">*</span> Required</p>
       <div class="alert" role="alert" data-alert hidden><Icon name="alert" stroke={2.4} /><span><strong>Your message wasn't sent.</strong> Check your connection and try again, or email <a href={`mailto:${emails.hello}`}>{emails.hello}</a>.</span></div>
-      <div class="field"><label class="lbl" for="f-type">Inquiry Type <span class="req" aria-hidden="true">*</span></label>
-        <select id="f-type" name="type" required class="in">{TYPES.map((t) => <option>{t}</option>)}</select></div>
       <div class="pair">
         <div class="field"><label class="lbl" for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
           <input id="f-name" name="name" required maxlength={LIMITS.name} autocomplete="name" placeholder="Jordan Lee" class="in" aria-describedby="e-name" />
