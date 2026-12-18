@@ -1,0 +1,45 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://localhost:4321/"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "onlyCategories": [
+          "performance"
+        ],
+        "throttling": {
+          "rttMs": 60,
+          "throughputKbps": 9000,
+          "requestLatencyMs": 165,
+          "downloadThroughputKbps": 8100,
+          "uploadThroughputKbps": 1350,
+          "cpuSlowdownMultiplier": 4
+        }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 1500,
+            "aggregationMethod": "median"
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.05,
+            "aggregationMethod": "median"
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/fast4g"
+    }
+  }
+}
