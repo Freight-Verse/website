@@ -32,8 +32,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x0000000000000000
         <textarea id="f-message" name="message" rows="4" required maxlength={LIMITS.message} placeholder="How can we help?" class="in" aria-describedby="e-message"></textarea>
         <p class="err" id="e-message" hidden><Icon name="alert" stroke={2.4} /><span>Enter a message</span></p></div>
       <div class="hp" aria-hidden="true"><label>Leave this empty <input name="subject_line" tabindex="-1" autocomplete="off" /></label></div>
-      <div data-turnstile></div>
-      <button type="submit" class="b b-lg b-pri"><span class="spin" aria-hidden="true"></span><span data-send-label>Send Message</span></button>
+      <div><div data-turnstile></div><button type="submit" class="b b-lg b-pri"><span class="spin" aria-hidden="true"></span><span data-send-label>Send Message</span></button></div>
       <p class="micro note" role="status" data-note></p>
     </form>
     <div class="card pad-l done" id="contact-done" tabindex="-1" role="status" hidden>

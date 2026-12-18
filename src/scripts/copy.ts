@@ -1,7 +1,7 @@
-const status = document.createElement('div');
-status.className = 'sr';
-status.setAttribute('role', 'status');
-document.body.append(status);
+const live = document.createElement('div');
+live.className = 'sr';
+live.setAttribute('role', 'status');
+document.body.append(live);
 
 for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   const text = btn.querySelector('[data-copy-text]')!;
@@ -19,7 +19,7 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
       btn.classList.toggle('ok', ok);
       text.textContent = ok ? 'Copied' : 'Copy';
       btn.setAttribute('aria-label', ok ? 'Copied' : label);
-      status.textContent = ok ? 'Copied' : '';
+      live.textContent = ok ? 'Copied' : '';
     };
     set(true);
     clearTimeout(timer);

@@ -28,7 +28,7 @@ a{color:var(--sig-text)}
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--sig);outline-offset:2px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;z-index:60}.skip:focus{top:10px}
+.b.skip{position:absolute;left:12px;top:-60px;z-index:60}.b.skip:focus{top:10px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
 .sec{padding-top:var(--sec);padding-bottom:var(--sec)}.secb{padding-bottom:var(--sec)}
 .mono{font-family:var(--mono)}
@@ -69,8 +69,8 @@ a{color:var(--sig-text)}
 .b-ter:hover{color:var(--sig-text)}
 .dark .b-ter{color:var(--d1)}.dark .b-ter:hover{color:#FF8A57}
 .ar{transition:transform .15s}:is(.b-ter,.lrow,a.card):hover .ar{transform:translateX(3px)}
-.b-sm::after,.navl::after,.pill::after,a.b-ter::after,.copy::after,.vbtn::after{content:"";position:absolute;inset:-4px 0}
-.pill::after,.copy::after{inset:-6px -4px}
+.b-sm::after,.navl::after,.pill::after,a.b-ter::after,.copy::after,.vbtn::after{content:"";position:absolute;inset:-5px 0}
+.pill::after,.copy::after{inset:-7px -4px}
 a.b-ter::after{inset:-10px 0}
 a.b-ter.push::after{inset:14px 0 -10px}
 

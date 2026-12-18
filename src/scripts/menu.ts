@@ -4,7 +4,7 @@ function disclosure(btn: HTMLButtonElement, panel: HTMLElement, root: HTMLElemen
     panel.hidden = !open;
     onToggle?.(open);
   };
-  btn.addEventListener('click', () => set(panel.hidden));
+  btn.addEventListener('click', () => set(!!panel.hidden));
   panel.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) set(false);
   });
