@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Vecto from '../components/Vecto.astro';
+import Audience from '../components/Audience.astro';
+import Developers from '../components/Developers.astro';
+import OpenSource from '../components/OpenSource.astro';
+import Contact from '../components/Contact.astro';
+import Viewer from '../components/Viewer.astro';
+import { srcset } from '../images';
+const description =
+  'FreightVerse builds open software for logistics. Our first product, Vecto, is an open-source transportation management system for freight brokers: loads, carrier tendering, dispatch and invoicing in one place.';
+---
+<Base title="FreightVerse: Open software for logistics" description={description} path="/">
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset={srcset('img', 'hero-phone', 'avif')} imagesizes="calc(100vw - 54px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset={srcset('img', 'hero', 'avif')} imagesizes="(min-width: 1168px) 990px, calc(100vw - 178px)" fetchpriority="high" />
+  </Fragment>
+  <Hero />
+  <Vecto />
+  <Audience />
+  <Developers />
+  <OpenSource />
+  <Contact />
+  <Viewer slot="after" />
+</Base>
+<script>
+  import '../scripts/tabs';
+  import '../scripts/copy';
+  import '../scripts/media';
+  import '../scripts/contact';
+</script>

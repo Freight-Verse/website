@@ -1,0 +1,20 @@
+---
+// Poster image with the muted, looped recording on top. scripts/media.ts plays it only while in view.
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+import ZoomButton from './ZoomButton.astro';
+import type { Clip } from '../data/features';
+interface Props { clip: Clip; title: string }
+const { clip, title } = Astro.props;
+const files = import.meta.glob<string>('../assets/video/*.{mp4,webm}', { eager: true, query: '?url', import: 'default' });
+const mp4 = files[`../assets/video/${clip.name}.mp4`];
+const webm = files[`../assets/video/${clip.name}.webm`];
+---
+<div class="media" data-clip data-paused="true">
+  <div class="vid" style={`--fp:${clip.fp}`}>
+    <Picture dir="video" name={clip.name} class="clip" width={1440} height={900} sizes="(max-width: 760px) calc((100vw - 66px) * 1.2), (min-width: 1200px) 656px, 56vw" alt={clip.alt} />
+    <video class="clip" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src={webm} type="video/webm" /><source src={mp4} type="video/mp4" /></video>
+    <div class="live-row"><span class="live">Recorded in v0.1.0 · {clip.secs}</span><button type="button" class="vbtn" aria-label="Play recording" data-toggle><Icon name="pause" size={12} stroke={3} class="i-pause" /><Icon name="play" size={12} class="i-play" /></button></div>
+  </div>
+  <ZoomButton label={clip.zoomLabel} title={title} dir="video" name={clip.name} width={1440} height={900} mp4={mp4} webm={webm} />
+</div>

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { links } from '../site';
+---
+<header class="head">
+  <nav aria-label="Main" class="wrap nav">
+    <a href="/" class="logo"><Logo /></a>
+    <div class="desk nav-links">
+      <div class="navdd" data-menu>
+        <button type="button" class="navl navbtn" aria-expanded="false" aria-controls="products-menu">Products<Icon name="chevron" size={12} /></button>
+        <div id="products-menu" class="ddpanel" hidden>
+          <a href="/#vecto" class="ddrow"><span class="mark mark-32"></span><span><span class="tt">Vecto<span class="badge bg-sig">Public Preview</span></span><span class="cap">Transportation management for freight brokers</span></span></a>
+          <div class="ddrow soon"><span class="mark mark-32 mark-empty"></span><span><span class="tt">More to come</span><span class="cap">New products will be listed here</span></span></div>
+        </div>
+      </div>
+      <a href="/#developers" class="navl">Developers</a>
+      <a href={links.docs} class="navl">Docs<Icon name="external" size={12} /></a>
+      <a href="/#contact" class="navl">Contact</a>
+    </div>
+    <div class="desk nav-cta">
+      <a href={links.repo} class="b b-sm b-sec"><Icon name="github" />GitHub</a>
+      <a href="/#vecto" class="b b-sm b-pri">Explore Vecto</a>
+    </div>
+    <button type="button" class="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><Icon name="bars" size={20} class="bars" /><Icon name="close" size={20} class="x" /></button>
+  </nav>
+  <div id="mobile-menu" class="mmenu wrap" hidden>
+    <p class="eyebrow">Products</p>
+    <a href="/#vecto" class="prod"><span class="mark mark-24"></span>Vecto<span class="badge bg-sig">Public Preview</span></a>
+    <a href="/#developers">Developers</a>
+    <a href={links.docs}>Docs</a>
+    <a href="/#contact" class="last">Contact</a>
+    <div class="mmenu-cta"><a href={links.repo} class="b b-md b-sec">GitHub</a><a href="/#vecto" class="b b-md b-pri">Explore Vecto</a></div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; lines: string[]; copyLabel: string; label: string }
+const { title, lines, copyLabel, label } = Astro.props;
+---
+<div class="codebox">
+  <div class="codebar"><span class="lbl2">{title}</span><button type="button" class="copy" data-copy={lines.join('\n')} aria-label={copyLabel}><Icon name="copy" class="i-copy" /><Icon name="check" stroke={2.4} class="i-ok" /><span data-copy-text>Copy</span></button></div>
+  <div class="codewrap"><pre class="code" tabindex="0" role="group" aria-label={label}>{lines.map((l, i) => <Fragment>{i > 0 && '\n'}<span class="pr">$ </span>{l}</Fragment>)}</pre></div>
+</div>
