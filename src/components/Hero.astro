@@ -1,4 +1,5 @@
 ---
+import Ext from './Ext.astro';
 import Icon from './Icon.astro';
 import Picture from './Picture.astro';
 import ZoomButton from './ZoomButton.astro';
@@ -7,12 +8,12 @@ import { links } from '../site';
 <section aria-label="Introduction" class="hero">
   <div class="mesh" aria-hidden="true"></div>
   <div class="wrap sec hero-in">
-    <a href={links.release} class="pill rise"><span class="badge bg-sig">Vecto v0.1.0</span>Public Preview is out<span aria-hidden="true" class="arw">→</span></a>
+    <Ext href={links.release} class="pill rise"><span class="badge bg-sig">Vecto v0.1.0</span>Public Preview is out<span aria-hidden="true" class="arw">→</span></Ext>
     <h1 class="h1 rise d1">Building the future of freight technology.</h1>
     <p class="lead-hero rise d2">FreightVerse builds open software for logistics. Our first product, Vecto, is an open-source transportation management system for freight brokers: loads, carrier tendering, dispatch and invoicing in one place.</p>
     <div class="hero-btns rise d3">
       <a href="#vecto" class="b b-lg b-pri">Explore Vecto<span aria-hidden="true">→</span></a>
-      <a href={links.repo} class="b b-lg b-sec"><Icon name="github" />View on GitHub</a>
+      <Ext href={links.repo} class="b b-lg b-sec"><Icon name="github" />View on GitHub</Ext>
     </div>
     <div class="hero-desk rise d4 tiltwrap hide-m">
       <div class="tilt hstage">

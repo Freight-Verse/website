@@ -65,6 +65,26 @@ test('navigation', async ({ page }) => {
   await expect(page.locator('.head')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
+test('links to other sites open in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const links = await page.locator('a').evaluateAll((all) => all.map((a) => ({ href: a.getAttribute('href')!, target: (a as HTMLAnchorElement).target })));
+  expect(links.filter((l) => l.href.startsWith('http')).length).toBeGreaterThan(15);
+  for (const l of links) expect(l.target, l.href).toBe(l.href.startsWith('http') ? '_blank' : '');
+});
+
+test('navbar buttons appear only after the hero buttons scroll away', async ({ page }) => {
+  test.skip(isPhone());
+  await page.goto('/');
+  const cta = page.locator('.nav-cta');
+  await expect(cta).toBeHidden();
+  await page.locator('#who').scrollIntoViewIfNeeded();
+  await expect(cta).toBeVisible();
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(cta).toBeHidden();
+  await page.goto('/privacy');
+  await expect(cta).toBeVisible();
+});
+
 test('feature tabs', async ({ page }) => {
   await page.goto('/');
   const tabs = page.getByRole('tab');

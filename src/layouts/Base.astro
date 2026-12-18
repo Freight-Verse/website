@@ -42,7 +42,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   <body>
     <div class="fv">
       <a href="#main" class="b b-md b-pri skip">Skip to content</a>
-      <Header />
+      <Header home={path === '/'} />
       <main id="main" tabindex="-1" style="outline:none"><slot /></main>
       <Footer />
       <slot name="after" />

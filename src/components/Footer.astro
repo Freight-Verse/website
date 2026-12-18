@@ -1,16 +1,17 @@
 ---
+import Ext from './Ext.astro';
 import Logo from './Logo.astro';
 import { links, emails } from '../site';
 ---
 <footer class="foot">
   <div class="wrap foot-cols">
     <div><p class="logo"><Logo size={22} gap="#FAFAF8" /></p><p class="small mt12">Open software for logistics. Vecto is our first product.</p></div>
-    <nav aria-label="Product"><p class="micro">Product</p><a href="/#vecto" class="fl">Vecto</a><a href={links.releaseNotes} class="fl">Release Notes</a></nav>
-    <nav aria-label="Developers"><p class="micro">Developers</p><a href={links.docs} class="fl">Documentation</a><a href={links.repo} class="fl">GitHub</a><a href={links.contributing} class="fl">Contributing</a></nav>
-    <nav aria-label="Company"><p class="micro">Company</p><a href="/#contact" class="fl">Contact</a><a href={`mailto:${emails.hello}`} class="fl">{emails.hello}</a><a href={links.security} class="fl">Security Policy</a><a href="/privacy" class="fl">Privacy Policy</a></nav>
+    <nav aria-label="Product"><p class="micro">Product</p><a href="/#vecto" class="fl">Vecto</a><Ext href={links.releaseNotes} class="fl">Release Notes</Ext></nav>
+    <nav aria-label="Developers"><p class="micro">Developers</p><Ext href={links.docs} class="fl">Documentation</Ext><Ext href={links.repo} class="fl">GitHub</Ext><Ext href={links.contributing} class="fl">Contributing</Ext></nav>
+    <nav aria-label="Company"><p class="micro">Company</p><a href="/#contact" class="fl">Contact</a><a href={`mailto:${emails.hello}`} class="fl">{emails.hello}</a><Ext href={links.security} class="fl">Security Policy</Ext><a href="/privacy" class="fl">Privacy Policy</a></nav>
   </div>
   <div class="wrap legal-w">
-    <div class="legal"><p class="cap">© 2026 FreightVerse · Vecto is licensed under AGPL-3.0</p><p class="cap">Report a vulnerability privately <a href={links.advisory}>on GitHub</a> or to <a href={`mailto:${emails.security}`}>{emails.security}</a></p></div>
+    <div class="legal"><p class="cap">© 2026 FreightVerse · Vecto is licensed under AGPL-3.0</p><p class="cap">Report a vulnerability privately <Ext href={links.advisory}>on GitHub</Ext> or to <a href={`mailto:${emails.security}`}>{emails.security}</a></p></div>
   </div>
   <p aria-hidden="true" class="bigm">FreightVerse</p>
 </footer>

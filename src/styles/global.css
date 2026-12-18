@@ -82,7 +82,8 @@ a.b-ter.push::after{inset:14px 0 -10px}
 .nav{height:64px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.02em}
 a.logo{min-height:44px}
-.desk{display:flex;align-items:center}.nav-links{gap:24px}.nav-cta{gap:8px;margin-left:auto}
+.desk{display:flex;align-items:center}.nav-links{gap:24px}.nav-cta{gap:8px;margin-left:auto;transition:opacity .2s,visibility .2s}
+@media (scripting:enabled){.cta-off .nav-cta{opacity:0;visibility:hidden}}
 .navl{position:relative;display:inline-flex;align-items:center;gap:4px;height:36px;font-size:14px;text-decoration:none;color:var(--t2);transition:color .15s}.navl:hover{color:var(--ink)}
 .navdd{position:relative}
 .navbtn{border:0;background:transparent;cursor:pointer;font-family:var(--sans);padding:0}

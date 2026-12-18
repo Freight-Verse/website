@@ -1,4 +1,5 @@
 ---
+import Ext from './Ext.astro';
 import CodeBlock from './CodeBlock.astro';
 import { links, commands } from '../site';
 ---
@@ -10,7 +11,7 @@ import { links, commands } from '../site';
         <h2 id="dev-h" class="h2">One set of rules, <span class="mute">every way in.</span></h2>
         <p class="lead mt24">Forms, the Vecto app, REST clients and AI clients all call the same services, on Frappe and ERPNext. FreightVerse products build on these foundations.</p>
       </div>
-      <a href={links.architecture} class="b b-md b-sec">Read the Architecture</a>
+      <Ext href={links.architecture} class="b b-md b-sec">Read the Architecture</Ext>
     </div>
     <div class="grid g-dev mt56 mt-m">
       <div class="dcard pad-l stack gap8">
@@ -28,7 +29,7 @@ import { links, commands } from '../site';
         <div class="dcard pad-m stack gap12 mcp">
           <div class="mcp-h"><h3 class="h4">Connect an AI client</h3><span class="micro">33 tools in v0.1.0</span></div>
           <CodeBlock title="Claude Code" lines={commands.mcp} copyLabel="Copy the MCP command" label="Command to add Vecto to Claude Code" />
-          <a href={links.connect} class="b-ter">Full steps for other clients<span class="ar" aria-hidden="true">→</span></a>
+          <Ext href={links.connect} class="b-ter">Full steps for other clients<span class="ar" aria-hidden="true">→</span></Ext>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 ---
+import Ext from './Ext.astro';
 import Icon from './Icon.astro';
 import { links } from '../site';
 ---
@@ -10,12 +11,12 @@ import { links } from '../site';
         <span class="badge bg-green self-start"><Icon name="check" size={12} stroke={3} />Available in v0.1.0</span>
         <h3 class="h3 mt16">Freight brokers</h3>
         <p class="body mt8">Loads, carrier tendering, dispatch, customers, carriers and invoicing, with what needs attention on one Home screen.</p>
-        <a href={links.worksToday} class="b-ter push">See what works today<span class="ar" aria-hidden="true">→</span></a>
+        <Ext href={links.worksToday} class="b-ter push">See what works today<span class="ar" aria-hidden="true">→</span></Ext>
       </div>
       <div class="card pad-l col">
         <div class="who-next"><span class="badge bg-blue">Next · current milestone</span><h3 class="h4 mt12">3PLs and logistics providers</h3><p class="small mt4">The current milestone is built for brokers and 3PLs together.</p></div>
         <div class="who-later"><span class="badge bg-plan">Planned · later</span><h3 class="h4 mt12">Carriers and shippers</h3><p class="small mt4">Carrier and customer portals are on the roadmap.</p></div>
-        <a href={links.roadmap} class="b-ter push">See the roadmap<span class="ar" aria-hidden="true">→</span></a>
+        <Ext href={links.roadmap} class="b-ter push">See the roadmap<span class="ar" aria-hidden="true">→</span></Ext>
       </div>
     </div>
   </div>

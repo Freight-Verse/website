@@ -1,4 +1,5 @@
 ---
+import Ext from './Ext.astro';
 import Icon from './Icon.astro';
 import CodeBlock from './CodeBlock.astro';
 import { links, commands } from '../site';
@@ -17,7 +18,7 @@ const resources = [
         <h2 id="os-h" class="h2">Open by default. <span class="mute">Yours to run and change.</span></h2>
         <p class="lead mt24" style="max-width:480px">Vecto's source is public under AGPL-3.0. Run it on your own servers, read every rule, and help shape what comes next.</p>
         <nav aria-label="Vecto resources" class="res">
-          {resources.map(([name, note, href]) => <a href={href} class="lrow"><span class="h4">{name}</span><span class="cap hide-m">{note}</span><span class="ar" aria-hidden="true">→</span></a>)}
+          {resources.map(([name, note, href]) => <Ext href={href} class="lrow"><span class="h4">{name}</span><span class="cap hide-m">{note}</span><span class="ar" aria-hidden="true">→</span></Ext>)}
         </nav>
       </div>
       <div class="card" style="overflow:hidden">
@@ -25,7 +26,7 @@ const resources = [
         <div class="pad-m stack gap16 repo">
           <div class="chips"><span class="chip">AGPL-3.0</span><span class="chip">v0.1.0</span><span class="chip">Frappe v16.54+</span><span class="chip">ERPNext v16</span></div>
           <CodeBlock title="Install on a Frappe bench" lines={commands.install} copyLabel="Copy the install commands" label="Install commands" />
-          <div class="btns"><a href={links.repo} class="b b-md b-pri">View on GitHub</a><a href={links.install} class="b b-md b-sec">Install Guide</a></div>
+          <div class="btns"><Ext href={links.repo} class="b b-md b-pri">View on GitHub</Ext><Ext href={links.install} class="b b-md b-sec">Install Guide</Ext></div>
           <p class="micro">Needs Frappe v16.54+, ERPNext v16, Python 3.14 and Node 24. A one-command Docker setup is planned. AGPL-3.0 applies to Vecto; future products may use other licenses.</p>
         </div>
       </div>

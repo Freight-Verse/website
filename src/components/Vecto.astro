@@ -1,4 +1,5 @@
 ---
+import Ext from './Ext.astro';
 import Icon from './Icon.astro';
 import Picture from './Picture.astro';
 import ClipPlayer from './ClipPlayer.astro';
@@ -16,8 +17,8 @@ import { links } from '../site';
         <p class="small mt12 chips" style="align-items:center"><span class="badge bg-sig">v0.1.0 Public Preview</span>Try it with demo data; it isn't ready for production freight yet.</p>
       </div>
       <div class="btns">
-        <a href={links.release} class="b b-md b-pri">Try the Public Preview</a>
-        <a href={links.docs} class="b b-md b-sec">Documentation</a>
+        <Ext href={links.release} class="b b-md b-pri">Try the Public Preview</Ext>
+        <Ext href={links.docs} class="b b-md b-sec">Documentation</Ext>
       </div>
     </div>
     <div class="mt56 mt-m">

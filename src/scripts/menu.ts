@@ -33,3 +33,9 @@ const head = document.querySelector('.head')!;
 const onScroll = () => head.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
+
+const heroButtons = head.matches('.cta-off') && document.querySelector('.hero-btns');
+if (heroButtons) {
+  // The top 64px are behind the navbar.
+  new IntersectionObserver(([e]) => head.classList.toggle('cta-off', e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe(heroButtons);
+}

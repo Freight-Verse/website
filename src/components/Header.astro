@@ -1,9 +1,13 @@
 ---
+import Ext from './Ext.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { links } from '../site';
+// The hero shows the same two buttons, so on the home page these wait until it scrolls away (scripts/menu.ts).
+interface Props { home: boolean }
+const { home } = Astro.props;
 ---
-<header class="head">
+<header class:list={['head', { 'cta-off': home }]}>
   <nav aria-label="Main" class="wrap nav">
     <a href="/" class="logo"><Logo /></a>
     <div class="desk nav-links">
@@ -15,11 +19,11 @@ import { links } from '../site';
         </div>
       </div>
       <a href="/#developers" class="navl">Developers</a>
-      <a href={links.docs} class="navl">Docs<Icon name="external" size={12} /></a>
+      <Ext href={links.docs} class="navl">Docs<Icon name="external" size={12} /></Ext>
       <a href="/#contact" class="navl">Contact</a>
     </div>
     <div class="desk nav-cta">
-      <a href={links.repo} class="b b-sm b-sec"><Icon name="github" />GitHub</a>
+      <Ext href={links.repo} class="b b-sm b-sec"><Icon name="github" />GitHub</Ext>
       <a href="/#vecto" class="b b-sm b-pri">Explore Vecto</a>
     </div>
     <button type="button" class="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><Icon name="bars" size={20} class="bars" /><Icon name="close" size={20} class="x" /></button>
@@ -28,8 +32,8 @@ import { links } from '../site';
     <p class="eyebrow">Products</p>
     <a href="/#vecto" class="prod"><span class="mark mark-24"></span>Vecto<span class="badge bg-sig">Public Preview</span></a>
     <a href="/#developers">Developers</a>
-    <a href={links.docs}>Docs</a>
+    <Ext href={links.docs}>Docs</Ext>
     <a href="/#contact" class="last">Contact</a>
-    <div class="mmenu-cta"><a href={links.repo} class="b b-md b-sec">GitHub</a><a href="/#vecto" class="b b-md b-pri">Explore Vecto</a></div>
+    <div class="mmenu-cta"><Ext href={links.repo} class="b b-md b-sec">GitHub</Ext><a href="/#vecto" class="b b-md b-pri">Explore Vecto</a></div>
   </div>
 </header>
