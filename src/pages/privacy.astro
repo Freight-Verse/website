@@ -1,0 +1,40 @@
+---
+// Keep this in step with what the site does: src/worker/contact.ts, the Turnstile and analytics scripts.
+import Base from '../layouts/Base.astro';
+import { emails } from '../site';
+const updated = { iso: '2026-12-18', text: '18 December 2026' };
+---
+<Base title="Privacy Policy · FreightVerse" description="What FreightVerse collects when you use freightverse.io, why, and how long we keep it." path="/privacy">
+  <article class="wrap sec policy">
+    <h1 class="h1">Privacy Policy</h1>
+    <p>Last updated: <time datetime={updated.iso}>{updated.text}</time></p>
+    <p>This policy explains what FreightVerse (“we”), operated by Anupam K, Pune, India, collects when you use freightverse.io, and why. It covers this website only. If you use Vecto on a server run by you or another organization, whoever runs that server is responsible for its data.</p>
+
+    <h2 class="h3">What we collect</h2>
+    <p><strong>When you send us a message:</strong> your name, work email, company (optional) and message. We also save the time, your country (estimated from your IP address) and your browser’s user agent.</p>
+    <p><strong>When you visit:</strong> our hosting provider, Cloudflare, processes technical data such as your IP address, browser and requested pages to deliver and protect the site. We use Cloudflare Web Analytics to measure visits and performance. It does not use cookies.</p>
+    <p><strong>When you use the contact form:</strong> Cloudflare Turnstile checks that you are not a bot. It processes your IP address and browser signals, and may use storage that is strictly necessary for that check. We also use your IP address to limit repeated messages. We do not save it with your message.</p>
+
+    <h2 class="h3">How we use it</h2>
+    <p>We use this data to reply to you, keep the site secure and improve it. Where the law requires a legal basis, we rely on you choosing to send us your details so that we can reply, on our legitimate interests in running and protecting the site, or on steps you ask us to take before a contract. We do not sell your data, use it for advertising or add you to a mailing list because you contacted us.</p>
+
+    <h2 class="h3">Who processes it</h2>
+    <ul>
+      <li>Cloudflare: hosting, security, analytics, message storage and email sending</li>
+      <li>Google Workspace: our email</li>
+    </ul>
+    <p>They may process data outside your country, using the safeguards in their data protection terms. We may also disclose data if the law requires it.</p>
+
+    <h2 class="h3">How long we keep it</h2>
+    <p>We delete contact messages within 24 months of our last contact with you, unless we need them longer for an ongoing relationship or a legal obligation.</p>
+
+    <h2 class="h3">Your rights</h2>
+    <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your data, or to object to its use. Email <a href={`mailto:${emails.hello}`}>{emails.hello}</a>. You can also complain to your local data protection authority.</p>
+
+    <h2 class="h3">Links, children and changes</h2>
+    <p>Sites we link to, such as GitHub, have their own policies. This site is not intended for children. If we change this policy, we will update this page and its date.</p>
+
+    <h2 class="h3">Contact and grievances</h2>
+    <p>For privacy questions, requests or complaints, contact Anupam K, Pune, India, at <a href={`mailto:${emails.hello}`}>{emails.hello}</a>.</p>
+  </article>
+</Base>

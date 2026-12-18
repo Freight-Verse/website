@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { emails } from '../site';
+import { LIMITS } from '../contact-rules';
+// Cloudflare's public always-pass test key keeps local builds working; `npm run deploy` refuses to run without a real key.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+---
+<section id="contact" aria-labelledby="contact-h" class="wrap secb">
+  <div class="card contact pad-xl">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-h" class="h2">Let's talk freight technology.</h2>
+      <p class="lead mt24">Questions about Vecto, a demo, or working together. We'll reply by email.</p>
+      <p class="small mt24">Or email <a href={`mailto:${emails.hello}`}>{emails.hello}</a></p>
+    </div>
+    <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-sitekey={siteKey}>
+      <p class="micro"><span class="req" aria-hidden="true">*</span> Required</p>
+      <div class="alert" role="alert" data-alert hidden><Icon name="alert" stroke={2.4} /><span><strong>Your message wasn't sent.</strong> Check your connection and try again, or email <a href={`mailto:${emails.hello}`}>{emails.hello}</a>.</span></div>
+      <div class="pair">
+        <div class="field"><label class="lbl" for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" required maxlength={LIMITS.name} autocomplete="name" placeholder="Jordan Lee" class="in" aria-describedby="e-name" />
+          <p class="err" id="e-name" hidden><Icon name="alert" stroke={2.4} /><span>Enter your name</span></p></div>
+        <div class="field"><label class="lbl" for="f-email">Work Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" required maxlength={LIMITS.email} autocomplete="email" placeholder="jordan@company.com" class="in" aria-describedby="e-email" />
+          <p class="err" id="e-email" hidden><Icon name="alert" stroke={2.4} /><span>Enter a full work email</span></p></div>
+      </div>
+      <div class="field"><label class="lbl" for="f-company">Company <span class="opt">(optional)</span></label>
+        <input id="f-company" name="company" maxlength={LIMITS.company} autocomplete="organization" placeholder="Company name" class="in" /></div>
+      <div class="field"><label class="lbl" for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-message" name="message" rows="4" required maxlength={LIMITS.message} placeholder="How can we help?" class="in" aria-describedby="e-message"></textarea>
+        <p class="err" id="e-message" hidden><Icon name="alert" stroke={2.4} /><span>Enter a message</span></p></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="subject_line" tabindex="-1" autocomplete="off" /></label></div>
+      <div><div data-turnstile></div><button type="submit" class="b b-lg b-pri"><span class="spin" aria-hidden="true"></span><span data-send-label>Send Message</span></button></div>
+      <p class="micro note" role="status" data-note></p>
+    </form>
+    <div class="card pad-l done" id="contact-done" tabindex="-1" role="status" hidden>
+      <span class="ok"><Icon name="check" size={20} stroke={2.4} /></span>
+      <h3 class="h3">Thanks, we've got it.</h3>
+      <p class="body">We'll reply to your work email.</p>
+      <button type="button" class="b b-md b-sec" data-again>Send Another</button>
+    </div>
+  </div>
+</section>

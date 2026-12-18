@@ -1,0 +1,49 @@
+---
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import CodeBlock from './CodeBlock.astro';
+import { links, commands } from '../site';
+const resources = [
+  ['GitHub repository', 'Freight-Verse/vecto', links.repo],
+  ['Documentation', 'Install, setup, architecture', links.docs],
+  ['Release notes', 'v0.1.0 Public Preview', links.releaseNotes],
+  ['Contributing guide', 'Issues and pull requests', links.contributing],
+];
+---
+<section id="opensource" aria-labelledby="os-h">
+  <div class="wrap sec">
+    <div class="grid g-2 g-os">
+      <div>
+        <p class="eyebrow">Open source</p>
+        <h2 id="os-h" class="h2">Open by default. <span class="mute">Yours to run and change.</span></h2>
+        <p class="lead mt24" style="max-width:480px">Vecto's source is public under AGPL-3.0. Run it on your own servers, read every rule, and help shape what comes next.</p>
+        <nav aria-label="Vecto resources" class="res">
+          {resources.map(([name, note, href]) => <Ext href={href} class="lrow"><span class="h4">{name}</span><span class="cap hide-m">{note}</span><span class="ar" aria-hidden="true">→</span></Ext>)}
+        </nav>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <div class="win-h repo-h"><Icon name="github" /><span class="mono">Freight-Verse / vecto</span><span class="chip">Public</span></div>
+        <div class="pad-m stack gap16 repo">
+          <div class="chips"><span class="chip">AGPL-3.0</span><span class="chip">v0.1.0</span><span class="chip">Frappe v16.54+</span><span class="chip">ERPNext v16</span></div>
+          <CodeBlock title="Install on a Frappe bench" lines={commands.install} copyLabel="Copy the install commands" label="Install commands" />
+          <div class="btns"><Ext href={links.repo} class="b b-md b-pri">View on GitHub</Ext><Ext href={links.install} class="b b-md b-sec">Install Guide</Ext></div>
+          <p class="micro">Needs Frappe v16.54+, ERPNext v16, Python 3.14 and Node 24. A one-command Docker setup is planned. AGPL-3.0 applies to Vecto; future products may use other licenses.</p>
+        </div>
+      </div>
+    </div>
+    <div id="products" class="grid g-prod mt-m">
+      <div><p class="eyebrow">Products</p><h2 class="h3 mt16">One product today. More on the same foundation.</h2></div>
+      <div class="stack gap12">
+        <a href="#vecto" class="card hov prod-row">
+          <span class="mark"></span>
+          <span class="grow"><span class="name"><span class="h4">Vecto</span><span class="badge bg-sig">v0.1.0 Public Preview</span></span><span class="small mt4">Transportation management for freight brokers.</span></span>
+          <span class="b-ter hide-m">Explore Vecto<span class="ar" aria-hidden="true">→</span></span>
+        </a>
+        <div class="card prod-row soon"><span class="mark mark-empty"></span><span class="small">New FreightVerse products will be listed here when they're released.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .repo>:global(*){min-width:0}
+</style>

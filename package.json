@@ -1,0 +1,38 @@
+{
+  "name": "freightverse-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "npm run build && npm run db:local && wrangler dev",
+    "db:local": "wrangler d1 migrations apply freightverse-website --local",
+    "db:remote": "wrangler d1 migrations apply freightverse-website --remote",
+    "deploy": "node scripts/check-env.mjs && npm run build && wrangler deploy",
+    "assets:images": "node scripts/images.mjs",
+    "assets:videos": "scripts/videos.sh",
+    "assets:brand": "node scripts/brand.mjs",
+    "check": "astro check && tsc -p tsconfig.worker.json",
+    "test:worker": "node --test tests/worker/*.test.ts",
+    "test:e2e": "playwright test",
+    "test": "npm run check && npm run test:worker && npm run test:e2e",
+    "test:lighthouse": "lhci autorun --config=lighthouserc.mobile.json && lhci autorun --config=lighthouserc.fast4g.json"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.176.0"
+  }
+}

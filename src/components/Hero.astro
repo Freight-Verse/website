@@ -1,0 +1,33 @@
+---
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+import ZoomButton from './ZoomButton.astro';
+import { links } from '../site';
+---
+<section aria-label="Introduction" class="hero">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="wrap sec hero-in">
+    <Ext href={links.release} class="pill rise"><span class="badge bg-sig">Vecto v0.1.0</span>Public Preview is out<span aria-hidden="true" class="arw">→</span></Ext>
+    <h1 class="h1 rise d1">Building the future of freight technology.</h1>
+    <p class="lead-hero rise d2">FreightVerse builds open software for logistics. Our first product, Vecto, is an open-source transportation management system for freight brokers: loads, carrier tendering, dispatch and invoicing in one place.</p>
+    <div class="hero-btns rise d3">
+      <a href="#vecto" class="b b-lg b-pri">Explore Vecto<span aria-hidden="true">→</span></a>
+      <Ext href={links.repo} class="b b-lg b-sec"><Icon name="github" />View on GitHub</Ext>
+    </div>
+    <div class="hero-desk rise d4 tiltwrap hide-m">
+      <div class="tilt hstage">
+        <div class="frame"><Picture name="hero" eager media="(min-width: 761px)" class="shot" width={2160} height={1348} sizes="(min-width: 1168px) 990px, calc(100vw - 178px)" alt="Vecto Loads list with 30 loads and the Search Everything panel open, showing loads and a customer that match northwind" /></div>
+        <div class="float"><Picture name="attention" width={1036} height={282} sizes="(min-width: 1168px) 402px, 36vw" alt="Needs Attention: two loads past pickup without dispatch, and a carrier that needs a compliance review" /></div>
+      </div>
+      <p class="cap">Vecto v0.1.0 with made-up demo data: the Loads list, Search Everything and what needs attention today</p>
+    </div>
+    <div class="hero-ph">
+      <div class="media">
+        <div class="frame"><Picture name="hero-phone" eager media="(max-width: 760px)" class="shot" width={836} height={470} sizes="calc(100vw - 54px)" alt="Search Everything in Vecto: loads and a customer that match northwind, with their statuses" /></div>
+        <ZoomButton label="View the Vecto screenshot full screen" title="Vecto Loads list with Search Everything" dir="img" name="hero" width={2160} height={1348} />
+      </div>
+      <p class="cap mt12">Search Everything in v0.1.0, with made-up demo data. Tap to view full screen.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+// AVIF + WebP with srcset from the pre-built files in src/assets. Widths are part of the file name.
+interface Props {
+  name: string; dir?: 'img' | 'video'; alt: string; width: number; height: number; sizes: string;
+  class?: string; eager?: boolean; media?: string;
+}
+const { name, dir = 'img', alt, width, height, sizes, class: cls, eager, media } = Astro.props;
+import { srcset, largest } from '../images';
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+<picture>
+  {/* With `media`, other screen sizes get a 1px blank so they never download an image they don't show. */}
+  {media && <source media={`not all and ${media}`} srcset={BLANK} />}
+  <source type="image/avif" srcset={srcset(dir, name, 'avif')} sizes={sizes} />
+  <img src={largest(dir, name, 'webp')} srcset={srcset(dir, name, 'webp')} sizes={sizes} alt={alt} width={width} height={height} class={cls} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+</picture>

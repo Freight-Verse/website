@@ -1,0 +1,8 @@
+---
+// Covers a screenshot or recording on phones; tapping it opens the full-screen viewer.
+import Icon from './Icon.astro';
+import { largest } from '../images';
+interface Props { label: string; title: string; dir: 'img' | 'video'; name: string; width: number; height: number; mp4?: string; webm?: string }
+const { label, title, dir, name, width, height, mp4, webm } = Astro.props;
+---
+<button type="button" class="zoomhit" aria-label={label} aria-haspopup="dialog" data-zoom data-title={title} data-img={largest(dir, name, 'webp')} data-w={width} data-h={height} data-mp4={mp4} data-webm={webm}><span class="zicon" aria-hidden="true"><Icon name="expand" size={14} stroke={2.2} /></span></button>

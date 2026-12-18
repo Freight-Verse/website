@@ -1,0 +1,67 @@
+---
+import Ext from './Ext.astro';
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+import ClipPlayer from './ClipPlayer.astro';
+import ZoomButton from './ZoomButton.astro';
+import { features, assistantRows } from '../data/features';
+import { links } from '../site';
+---
+<section id="vecto" aria-labelledby="vecto-h">
+  <div class="wrap sec">
+    <div class="split">
+      <div class="w700">
+        <p class="eyebrow">Vecto by FreightVerse</p>
+        <h2 id="vecto-h" class="h2">The TMS that runs your desk, <span class="mute">from load to invoice.</span></h2>
+        <p class="lead mt24">Create a load, compare carriers on margin and compliance, tender and dispatch it, then invoice the customer and the carrier. Accounting runs on ERPNext underneath, so there is nothing to sync.</p>
+        <p class="small mt12 chips" style="align-items:center"><span class="badge bg-sig">v0.1.0 Public Preview</span>Try it with demo data; it isn't ready for production freight yet.</p>
+      </div>
+      <div class="btns">
+        <Ext href={links.release} class="b b-md b-pri">Try the Public Preview</Ext>
+        <Ext href={links.docs} class="b b-md b-sec">Documentation</Ext>
+      </div>
+    </div>
+    <div class="mt56 mt-m">
+      <div role="tablist" aria-label="Vecto workflows" class="tabs">
+        {features.map((f, i) => (
+          <button type="button" role="tab" class="tab" id={`tab-${f.id}`} aria-controls={`panel-${f.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{f.label}{f.planned && <span class="badge bg-plan">Planned</span>}</button>
+        ))}
+      </div>
+    </div>
+    {features.map((f, i) => (
+      <div role="tabpanel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} tabindex="0" class="panel grid g-feature" hidden={i !== 0}>
+        <div class="card pad-l col">
+          <p class="eyebrow">{f.kicker}</p>
+          <h3 class="h3 mt16">{f.title}</h3>
+          <p class="body mt12">{f.body}</p>
+          <ul class="checks">{f.points.map((p) => <li class="check"><Icon name="check" stroke={2.4} />{p}</li>)}</ul>
+          <p class="micro push">{f.foot}</p>
+        </div>
+        <div class="stage">
+          {f.clip && <ClipPlayer clip={f.clip} title={`${f.label}, recorded in v0.1.0`} />}
+          {f.shot && (
+            <div>
+              <div class="media">
+                <div class="vid">
+                  <div class="hide-m"><Picture name="carriers" width={1340} height={334} sizes="(min-width: 1200px) 656px, 56vw" alt="Carrier Options for load L-00022: five carriers with last offer, margin, compliance and lane history" /></div>
+                  <div class="ph"><Picture name="carriers-phone" width={880} height={334} sizes="calc(100vw - 66px)" alt="Carrier Options: carrier, last offer, margin and compliance" /></div>
+                </div>
+                <ZoomButton label="View the Carrier Options screenshot full screen" title={`${f.label}, screenshot from v0.1.0`} dir="img" name="carriers" width={1340} height={334} />
+              </div>
+              <p class="micro mt12">Screenshot from v0.1.0</p>
+            </div>
+          )}
+          {f.planned && (
+            <div class="win">
+              <div class="win-h"><span class="dot"></span><b>Vecto Assistant</b><span class="meta">Design preview</span></div>
+              <div class="plan-note">Planned · Not in v0.1.0. Shown as a design preview.</div>
+              {assistantRows.map((r) => <div class="row"><span class="k">{r.k}</span><span class="v">{r.v}</span><span class={`badge bg-${r.tone}`}>{r.badge}</span></div>)}
+              <div class="win-f"><span class="micro">Nothing changes until you confirm</span><span class="b b-sm b-pri">Confirm</span></div>
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
+    <noscript><style is:inline>.panel[hidden]{display:grid!important}.zoomhit,.vbtn,.copy{display:none!important}</style></noscript>
+  </div>
+</section>
